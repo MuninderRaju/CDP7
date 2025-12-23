@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET CDP Quiz - Part 7</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fdf6e3; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #d35400, #e67e22); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #fff3e0; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #ffe0b2; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #d35400; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #fff8e1; border-color: #d35400; }
+        #submit-btn { width: 100%; padding: 15px; background: #d35400; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #d35400; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET CDP Quiz - Part 7</h1>
+        <p>వికాస సిద్ధాంతాలు & పెడగాజి అప్లికేషన్స్</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #d35400; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Answers</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #d35400;">ఫలితాలు</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Quiz</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>Prepared by: A Muninder Raju</strong></p>
+        <p>GHM CHINCHOLI B, District Nirmal</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "పిల్లల్లో భాషా వికాసంపై 'Universal Grammar' ప్రభావాన్ని వివరించిన వారు? | Who explained the influence of 'Universal Grammar' on language development?",
+            options: ["స్కిన్నర్", "వైగోట్స్కీ", "నోమ్ చోమ్‌స్కీ | Noam Chomsky", "పియాజే"],
+            correct: 2
+        },
+        {
+            q: "వైగోట్స్కీ ప్రకారం, పిల్లలు తమలో తాము మాట్లాడుకునే 'Private Speech' దేనికి తోడ్పడుతుంది? | According to Vygotsky, what does Private Speech help with?",
+            options: ["అహాన్ని ప్రదర్శించడానికి", "స్వీయ నియంత్రణకు (Self-regulation)", "పిల్లవాడి మూర్ఖత్వానికి", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "శిశు వికాసంపై 'అనువంశికత' ప్రభావం దేని ద్వారా నిర్ధారించబడుతుంది? | How is the influence of heredity on child development determined?",
+            options: ["జన్యువులు (Genes)", "పాఠశాల", "ఆహారం", "సినిమాలు"],
+            correct: 0
+        },
+        {
+            q: "కోల్‌బర్గ్ ప్రకారం, సామాజిక ఒప్పందాల కంటే తన 'ఆత్మసాక్షి' ముఖ్యం అనుకునే స్థాయి? | Level where conscience is more important than social contracts?",
+            options: ["సంప్రదాయ స్థాయి", "సంప్రదాయ పూర్వ స్థాయి", "సంప్రదాయానంతర స్థాయి (Post-conventional)", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "పరిశీలనా అభ్యసనంలో (Observational Learning) మొదటి మెట్టు ఏది? | What is the first step in Observational Learning?",
+            options: ["ధారణ", "పునరుత్పాదన", "అవధానం (Attention)", "ప్రేరణ"],
+            correct: 2
+        },
+        {
+            q: "పియాజే ప్రకారం, కొత్త సమాచారాన్ని పాత స్కీమాలో చేర్చుకోవడాన్ని ఏమంటారు? | Adding new information into an existing schema is called?",
+            options: ["అనుగుణ్యం (Accommodation)", "సాదృశ్యీకరణం (Assimilation)", "సమతుల్యత", "వికాసం"],
+            correct: 1
+        },
+        {
+            q: "ఒక విద్యార్థి ప్రవర్తనను క్షుణ్ణంగా అధ్యయనం చేయడానికి ఉపాధ్యాయుడు ఉపయోగించే పద్ధతి? | Method used by teacher to study a student's behavior in-depth?",
+            options: ["పరిశీలన", "వ్యక్తి అధ్యయన పద్ధతి (Case Study)", "ప్రయోగ పద్ధతి", "సాంఘికమితి"],
+            correct: 1
+        },
+        {
+            q: "చోమ్‌స్కీ ప్రకారం, భాషా గ్రహణ పరికరం (LAD) ఏ వయస్సు వరకు చురుకుగా ఉంటుంది? | According to Chomsky, until what age is LAD most active?",
+            options: ["5 ఏళ్ల వరకు", "12 ఏళ్ల వరకు (Critical period)", "20 ఏళ్ల వరకు", "జీవితాంతం"],
+            correct: 1
+        },
+        {
+            q: "బహుళ మేధస్సు సిద్ధాంతం ప్రకారం, నృత్యకారులు మరియు క్రీడాకారులు ఏ ప్రజ్ఞను కలిగి ఉంటారు? | Dancers and athletes possess which intelligence?",
+            options: ["స్థాన సంబంధ ప్రజ్ఞ", "శారీరక చలన ప్రజ్ఞ (Bodily-Kinesthetic)", "సంగీత ప్రజ్ఞ", "తార్కిక ప్రజ్ఞ"],
+            correct: 1
+        },
+        {
+            q: "నేర్చుకున్న విషయంపై 'విరామం' ఇచ్చి చదివితే అది ఏ అభ్యసనం? | Learning with intervals/breaks is called?",
+            options: ["అవిచ్ఛిన్న అభ్యసనం", "విచ్ఛిన్న అభ్యసనం (Spaced Learning)", "బట్టీ అభ్యసనం", "వేగవంతమైన అభ్యసనం"],
+            correct: 1
+        },
+        {
+            q: "బ్లూమ్స్ టెక్సానమీలో 'హస్తలాఘవం' (Manipulation) ఏ రంగానికి చెందినది? | Manipulation belongs to which domain in Bloom's taxonomy?",
+            options: ["జ్ఞానాత్మక రంగం", "భావావేశ రంగం", "చలనకారుక రంగం (Psychomotor)", "ఏదీ కాదు"],
+            correct: 2
+        },
+        {
+            q: "ఒక విద్యార్థికి గణితం అంటే భయం, కానీ టీచర్ అంటే ఇష్టం కాబట్టి చదువుతున్నాడు. ఇది ఏ ప్రేరణ? | Student likes teacher but hates math, yet studies. Which motivation?",
+            options: ["అంతర్గత ప్రేరణ", "బాహ్య ప్రేరణ (Extrinsic)", "సాధనా ప్రేరణ", "ప్రేరణ లేకపోవడం"],
+            correct: 1
+        },
+        {
+            q: "మూర్తిమత్వ మాపనంలో 'సాంఘికమితి' (Sociometry) ని రూపొందించిన వారు? | Who developed Sociometry?",
+            options: ["జె.ఎల్. మొరినో | J.L. Moreno", "ఫ్రాయిడ్", "వాట్సన్", "స్కిన్నర్"],
+            correct: 0
+        },
+        {
+            q: "పిల్లల ఆలోచనల్లో 'అనిమిజం' (Animism - నిర్జీవ వస్తువులకు ప్రాణం ఉందని అనుకోవడం) ఏ దశలో ఉంటుంది? | In which stage is Animism found according to Piaget?",
+            options: ["ఇంద్రియ చాలక దశ", "పూర్వ ప్రచాలక దశ", "మూర్త ప్రచాలక దశ", "అమూర్త ప్రచాలక దశ"],
+            correct: 1
+        },
+        {
+            q: "బాల్య దశలో ఉండే పిల్లలు ఎక్కువగా ఎవరిని అనుకరిస్తారు? | Children in childhood mostly imitate whom?",
+            options: ["సినిమా హీరోలను", "తల్లిదండ్రులు మరియు ఉపాధ్యాయులను", "స్నేహితులను", "మ్యాగజైన్లను"],
+            correct: 1
+        },
+        {
+            q: "ఎరిక్సన్ ప్రకారం, 'నమ్మకం vs అవిశ్వాసం' అనేది ఏ వయస్సులో ఏర్పడుతుంది? | At what age does 'Trust vs Mistrust' occur?",
+            options: ["0 - 1.5 ఏళ్లు", "3 - 6 ఏళ్లు", "6 - 12 ఏళ్లు", "12 - 18 ఏళ్లు"],
+            correct: 0
+        },
+        {
+            q: "పిల్లవాడు అపరిచితులను చూసి భయపడటం (Stranger Anxiety) ఏ దశలో ప్రారంభమవుతుంది? | When does Stranger Anxiety start?",
+            options: ["పుట్టిన వెంటనే", "6 - 8 నెలల వయస్సులో", "2 ఏళ్ల తర్వాత", "5 ఏళ్ల తర్వాత"],
+            correct: 1
+        },
+        {
+            q: "క్లాసికల్ కండిషనింగ్‌లో 'విరమణ' (Extinction) అంటే ఏమిటి? | What is Extinction in Classical Conditioning?",
+            options: ["అభ్యసనం పెరగడం", "నిబంధిత ప్రతిస్పందన క్రమంగా మాయమవ్వడం", "ఆహారం ఎక్కువ ఇవ్వడం", "గంట శబ్దాన్ని మార్చడం"],
+            correct: 1
+        },
+        {
+            q: "గాగ్నే అభ్యసన సోపానాలలో అత్యున్నత స్థాయి అభ్యసనం? | Highest level of learning in Gagne's hierarchy?",
+            options: ["సంకేత అభ్యసనం", "సమస్య పరిష్కారం (Problem Solving)", "సూత్ర అభ్యసనం", "విచక్షణ అభ్యసనం"],
+            correct: 1
+        },
+        {
+            q: "బ్లైండ్ పిల్లల కోసం రూపొందించబడిన 'టాక్టైల్ ఎయిడ్స్' దేనికి సంబంధించినవి? | Tactile aids for blind children are related to?",
+            options: ["చూడటం", "వినడం", "స్పర్శ (Touch)", "రుచి"],
+            correct: 2
+        },
+        {
+            q: "ఒక పరిస్థితిలో నేర్చుకున్న నైపుణ్యం మరో కొత్త పరిస్థితిని సులభతరం చేస్తే? | Skill learned in one situation facilitating a new situation is?",
+            options: ["అనుకూల బదలాయింపు", "ప్రతికూల బదలాయింపు", "శూన్య బదలాయింపు", "ద్విపార్శ బదలాయింపు"],
+            correct: 0
+        },
+        {
+            q: "RTE చట్టం ప్రకారం, ప్రైవేట్ స్కూళ్లలో పేద పిల్లలకు కేటాయించిన 25% సీట్లకు ఫీజు ఎవరు చెల్లిస్తారు? | Who pays for the 25% reserved seats in private schools per RTE?",
+            options: ["తల్లిదండ్రులు", "పాఠశాల యాజమాన్యం", "ప్రభుత్వం", "దాతలు"],
+            correct: 2
+        },
+        {
+            q: "ప్రజ్ఞా మాపనంలో 'Performance Tests' ఎవరికి ఉపయోగకరంగా ఉంటాయి? | For whom are Performance Tests useful in IQ testing?",
+            options: ["చదువుకున్న వారికి", "అక్షరాస్యులు కాని వారికి & విదేశీయులకు", "కేవలం శాస్త్రవేత్తలకు", "చిన్న పిల్లలకు మాత్రమే"],
+            correct: 1
+        },
+        {
+            q: "పిల్లల్లో 'పిగ్మాలియన్ ప్రభావం' దేనిని సూచిస్తుంది? | What does Pygmalion effect indicate in children?",
+            options: ["తక్కువ అంచనా వేయడం", "ఉపాధ్యాయుని ఉన్నత అంచనాలు విద్యార్థి ప్రదర్శనను పెంచుతాయి", "పిల్లలను కొట్టడం", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "బ్రూనర్ బోధనా సిద్ధాంతంలో 'Iconic Stage' లో సమాచారం ఎలా గ్రహించబడుతుంది? | How is info perceived in Bruner's Iconic Stage?",
+            options: ["క్రియల ద్వారా", "చిత్రాల ద్వారా (Images)", "సంకేతాల ద్వారా", "ఏదీ కాదు"],
+            correct: 1
+        },
+        {
+            q: "కౌమార దశలో కనిపించే 'Personal Fable' అంటే ఏమిటి? | What is 'Personal Fable' in adolescence?",
+            options: ["తమ గురించి తాము ప్రత్యేకంగా, అజేయులుగా భావించడం", "కథలు రాయడం", "అబద్ధాలు చెప్పడం", "గుర్తింపు కోల్పోవడం"],
+            correct: 0
+        },
+        {
+            q: "ఉపాధ్యాయుడు విద్యార్థిని ప్రశంసించడం ఏ రకమైన పునర్బలనం? | Teacher praising a student is which reinforcement?",
+            options: ["శారీరక", "సాంఘిక పునర్బలనం (Social Reinforcement)", "ఏమీ కాదు", "ప్రతికూల"],
+            correct: 1
+        },
+        {
+            q: "వైగోట్స్కీ ప్రకారం, పిల్లల వికాసానికి దారితీసేది? | According to Vygotsky, what leads to development?",
+            options: ["అభ్యసనం (Learning leads development)", "పరిపక్వత", "కేవలం ఆహారం", "ఒంటరితనం"],
+            correct: 0
+        },
+        {
+            q: "ప్రజ్ఞా సిద్ధాంతాల్లో 'క్రిస్టలైజ్డ్ ఇంటెలిజెన్స్' (Crystallized Intelligence) అంటే? | What is Crystallized Intelligence?",
+            options: ["సహజ సామర్థ్యం", "అనుభవం మరియు విద్య ద్వారా పొందిన జ్ఞానం", "కేవలం జ్ఞాపకశక్తి", "వేగంగా ఆలోచించడం"],
+            correct: 1
+        },
+        {
+            q: "ఒక విద్యార్థి క్లాసులో ఎప్పుడూ అందరి దృష్టిని ఆకర్షించాలనుకోవడం దేనిని సూచిస్తుంది? | Student always wanting attention in class indicates?",
+            options: ["అధిక జ్ఞానం", "గుర్తింపు అవసరం (Need for Recognition)", "భయం", "అహంకారం"],
+            correct: 1
+        }
+    ];
+
+    let timer;
+    let timeLeft = 1800;
+
+    function startTimer() {
+        timer = setInterval(() => {
+            timeLeft--;
+            let mins = Math.floor(timeLeft / 60);
+            let secs = timeLeft % 60;
+            document.getElementById('timer').innerText = `Time Left: ${mins}:${secs < 10 ? '0' : ''}${secs}`;
+            if (timeLeft <= 0) { clearInterval(timer); submitQuiz(); }
+        }, 1000);
+    }
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'None' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = () => { renderQuestions(); startTimer(); };
+</script>
+</body>
+</html>
